@@ -147,21 +147,45 @@ int main() {
                 }
                 break;
             }
-            case 5:
-                printf("\n5. Listar clientes\n");
+            case 5: {
+                printf("\n--- Lista de Todos os Clientes ---\n");
+                Conta contaListar;
+                int contador = 0;
+
+                rewind(arquivo); 
+
+                while (fread(&contaListar, sizeof(Conta), 1, arquivo) == 1) {
+                    
+                    if (contaListar.ativa == true) {
+                        printf("Conta: %d | Nome: %s | CPF: %s | Saldo: R$ %.2lf\n", 
+                               contaListar.numeroConta, contaListar.nome, contaListar.cpf, contaListar.saldo);
+                        contador++;
+                    }
+                }
+                if (contador == 0) {
+                    printf("Nenhum cliente ativo encontrado no banco de dados.\n");
+                } else {
+                    printf("----------------------------------\n");
+                    printf("Total de clientes ativos: %d\n", contador);
+                }
                 break;
-            case 6:
-                printf("\n6. Restaurando ponteiro de leitura...\n");
+            }
+            case 6: {
+                printf("\n--- Restaurando ponteiro de leitura... ---\n");
+                rewind(arquivo);
+                printf("O ponteiro de leitura foi restaurado para o inicio do arquivo com sucesso.\n"); 
                 break;
-            case 7:
-                printf("\nFechando a Agencia Malloc. Ate logo!\n");
+            }
+            case 7: {
+                printf("\nFechando a Agencia Malloc. Até logo!");
                 break;
+            }
             default:
-                printf("\nOpcao invalida! Digite um numero de 1 a 7.\n");
+                printf("Opcao invalida! Digite um numero de 1 a 7");
         }
-    } while (opcao != 7);
+    }while (opcao != 7);
 
     fclose(arquivo);
-    
+
     return 0;
 }
